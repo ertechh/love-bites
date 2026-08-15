@@ -205,6 +205,26 @@
         gsap.registerPlugin(ScrollTrigger);
 
         // Animate elements on scroll
+        // Add to animation script
+// ─── FLOATING EMOJIS ───
+const emojis = ['🥐', '🧁', '🍰', '🥧', '🍩', '🍪'];
+const hero = document.querySelector('.hero');
+for (let i = 0; i < 8; i++) {
+    const emoji = document.createElement('div');
+    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.cssText = `
+        position: absolute;
+        font-size: ${Math.random() * 2 + 1.5}rem;
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        opacity: 0.15;
+        z-index: 1;
+        animation: floatEmoji ${Math.random() * 10 + 10}s ease-in-out infinite;
+        animation-delay: ${Math.random() * 5}s;
+        pointer-events: none;
+    `;
+    hero.appendChild(emoji);
+}
         document.querySelectorAll('.animate-fade-up, .animate-fade-down, .animate-scale').forEach(el => {
             gsap.fromTo(el, 
                 { 

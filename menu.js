@@ -105,5 +105,6 @@ filterBtns.forEach(btn => {
     });
 });
 
+
 // ─── INIT ────────────────────────────────────
 renderMenu('all');
