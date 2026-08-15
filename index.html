@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love Bites – Artisan Pastry</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Marcellus&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ═══ WHATSAPP FLOATING BUTTON ═══ -->
+    <a href="https://wa.me/+14438307057?text=Hi%20Love%20Bites!%20I'd%20like%20to%20place%20an%20order%20%F0%9F%8D%B0" 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Order on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Order via WhatsApp</span>
+    </a>
+
+    <!-- ═══ HEADER ═══ -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                <div>
+                    <h1>Love Bites</h1>
+                    <!-- <span class="logo-sub">artisan pâtisserie</span> -->
+                </div>
+            </div>
+            <nav>
+                <a href="#menu">Menu</a>
+                <a href="#specials">Specials</a>
+                <a href="#contact">Visit</a>
+                <a href="https://wa.me/+14438307057?text=Hi%20Love%20Bites!%20I'd%20like%20to%20place%20an%20order%20%F0%9F%8D%B0" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="nav-cta">
+                    <i class="fab fa-whatsapp"></i> Order Now
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">Est. 2026</span>
+                <h2>Where every <span class="highlight-text">bite</span><br />tells a story</h2>
+                <div class="hero-divider">✦ ✦ ✦</div>
+                <p>Artisanal pastries crafted with precision, passion,<br />and the finest ingredients.</p>
+                <a href="https://wa.me/+14438307057?text=Hi%20Love%20Bites!%20I'd%20like%20to%20place%20an%20order%20%F0%9F%8D%B0" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-primary">
+                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ MENU ═══ -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Collection</span>
+                <h2>The Menu</h2>
+                <div class="section-divider">✦ ✦ ✦</div>
+                <p class="subhead">Each creation is a masterpiece of flavor and artistry</p>
+            </div>
+
+            <!-- filters -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="vegan">Vegan</button>
+                <button class="filter-btn" data-filter="glutenfree">Gluten-Free</button>
+                <button class="filter-btn" data-filter="nutfree">Nut-Free</button>
+            </div>
+
+            <!-- grid injected by JS -->
+            <div class="menu-grid" id="menuGrid"></div>
+
+            <!-- Order CTA at bottom of menu -->
+            <div class="menu-order-cta">
+                <p>See something you love?</p>
+                <a href="https://wa.me/+14438307057?text=Hi%20Love%20Bites!%20I'd%20like%20to%20order%20from%20your%20menu%20%F0%9F%8D%B0" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-secondary">
+                    <i class="fab fa-whatsapp"></i> Order Now on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SPECIALS ═══ -->
+    <section class="container" id="specials">
+        <div class="specials">
+            <span class="section-tag">Chef's Selection</span>
+            <h3>Today's Special</h3>
+            <div class="special-item">
+                <span class="special-icon">✦</span>
+                <p><span class="highlight">Honey Lavender Scone</span></p>
+                <p class="special-desc">Served with clotted cream &amp; wild berry compote</p>
+                <div class="special-pairing">
+                    <i class="fas fa-wine-glass-alt"></i>
+                    <span>Pair with our signature <strong>Rose Latte</strong></span>
+                </div>
+                <a href="https://wa.me/+14438307057?text=Hi%20Love%20Bites!%20I'd%20like%20to%20order%20the%20Honey%20Lavender%20Scone%20special%20%F0%9F%8D%B0" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-special-order">
+                    <i class="fab fa-whatsapp"></i> Order This Special
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CONTACT / HOURS ═══ -->
+    <section class="container" id="contact">
+        <div class="contact">
+            <div class="contact-info">
+                <span class="section-tag">Visit Us</span>
+                <h3>Find Our Bakery</h3>
+                <div class="contact-detail">
+                    <i class="fas fa-map-pin"></i>
+                    <p>42 Baker's Lane, Sweet City</p>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-phone"></i>
+                    <p>(443) 830-7057</p>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-envelope"></i>
+                    <p>contact@lovebites.pastry</p>
+                </div>                <div class="contact-detail whatsapp-contact">
+                    <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                    <a href="https://wa.me/+14438307057" target="_blank" rel="noopener noreferrer" class="whatsapp-link">
+                        Order via WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="hours">
+                <span class="section-tag">Hours</span>
+                <h3>Opening Times</h3>
+                <div class="hours-grid">
+                    <div><span class="day">Mon – Fri</span> <span class="time">7:00 AM – 6:00 PM</span></div>
+                    <div><span class="day">Saturday</span> <span class="time">8:00 AM – 5:00 PM</span></div>
+                    <div><span class="day">Sunday</span> <span class="time">9:00 AM – 3:00 PM</span></div>
+                </div>
+                <p class="hours-note">We close early on Sundays — but we're worth the wait!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h4>Love Bites</h4>
+                    <span class="footer-sub">artisan pâtisserie</span>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="https://wa.me/+14438307057" target="_blank" rel="noopener noreferrer" class="footer-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+                <p class="footer-copy">© 2026 Love Bites · baked with <span class="heart">❤</span> daily</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="menu.js"></script>
+
+</body>
+</html>
