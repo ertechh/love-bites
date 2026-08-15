@@ -13,6 +13,13 @@
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Particles.js for floating effects -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css" />
 </head>
@@ -35,7 +42,6 @@
                 <div class="logo-icon">✦</div>
                 <div>
                     <h1>Love Bites</h1>
-                    <!-- <span class="logo-sub">artisan pâtisserie</span> -->
                 </div>
             </div>
             <nav>
@@ -53,17 +59,20 @@
     </header>
 
     <!-- ═══ HERO ═══ -->
-    <section class="hero">
+    <section class="hero" id="hero">
+        <!-- Particles Container -->
+        <div id="particles-js"></div>
+        
         <div class="container">
             <div class="hero-content">
-                <span class="hero-badge">Est. 2026</span>
-                <h2>Where every <span class="highlight-text">bite</span><br />tells a story</h2>
-                <div class="hero-divider">✦ ✦ ✦</div>
-                <p>Artisanal pastries crafted with precision, passion,<br />and the finest ingredients.</p>
+                <span class="hero-badge animate-fade-down">Est. 2026</span>
+                <h2 class="animate-fade-up">Where every <span class="highlight-text">bite</span><br />tells a story</h2>
+                <div class="hero-divider animate-fade-up">✦ ✦ ✦</div>
+                <p class="animate-fade-up">Artisanal pastries crafted with precision, passion,<br />and the finest ingredients.</p>
                 <a href="https://wa.me/+14438307057?text=Hi%20Love%20Bites!%20I'd%20like%20to%20place%20an%20order%20%F0%9F%8D%B0" 
                    target="_blank" 
                    rel="noopener noreferrer" 
-                   class="btn-primary">
+                   class="btn-primary animate-fade-up">
                     <i class="fab fa-whatsapp"></i> Order on WhatsApp
                     <i class="fas fa-arrow-right"></i>
                 </a>
@@ -75,14 +84,14 @@
     <section class="menu-section" id="menu">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Our Collection</span>
-                <h2>The Menu</h2>
-                <div class="section-divider">✦ ✦ ✦</div>
-                <p class="subhead">Each creation is a masterpiece of flavor and artistry</p>
+                <span class="section-tag animate-fade-down">Our Collection</span>
+                <h2 class="animate-fade-up">The Menu</h2>
+                <div class="section-divider animate-fade-up">✦ ✦ ✦</div>
+                <p class="subhead animate-fade-up">Each creation is a masterpiece of flavor and artistry</p>
             </div>
 
             <!-- filters -->
-            <div class="filter-buttons">
+            <div class="filter-buttons animate-fade-up">
                 <button class="filter-btn active" data-filter="all">All</button>
                 <button class="filter-btn" data-filter="vegan">Vegan</button>
                 <button class="filter-btn" data-filter="glutenfree">Gluten-Free</button>
@@ -93,7 +102,7 @@
             <div class="menu-grid" id="menuGrid"></div>
 
             <!-- Order CTA at bottom of menu -->
-            <div class="menu-order-cta">
+            <div class="menu-order-cta animate-fade-up">
                 <p>See something you love?</p>
                 <a href="https://wa.me/+14438307057?text=Hi%20Love%20Bites!%20I'd%20like%20to%20order%20from%20your%20menu%20%F0%9F%8D%B0" 
                    target="_blank" 
@@ -108,9 +117,9 @@
     <!-- ═══ SPECIALS ═══ -->
     <section class="container" id="specials">
         <div class="specials">
-            <span class="section-tag">Chef's Selection</span>
-            <h3>Today's Special</h3>
-            <div class="special-item">
+            <span class="section-tag animate-fade-down">Chef's Selection</span>
+            <h3 class="animate-fade-up">Today's Special</h3>
+            <div class="special-item animate-scale">
                 <span class="special-icon">✦</span>
                 <p><span class="highlight">Honey Lavender Scone</span></p>
                 <p class="special-desc">Served with clotted cream &amp; wild berry compote</p>
@@ -132,20 +141,21 @@
     <section class="container" id="contact">
         <div class="contact">
             <div class="contact-info">
-                <span class="section-tag">Visit Us</span>
-                <h3>Find Our Bakery</h3>
-                <div class="contact-detail">
+                <span class="section-tag animate-fade-down">Visit Us</span>
+                <h3 class="animate-fade-up">Find Our Bakery</h3>
+                <div class="contact-detail animate-fade-up">
                     <i class="fas fa-map-pin"></i>
                     <p>42 Baker's Lane, Sweet City</p>
                 </div>
-                <div class="contact-detail">
+                <div class="contact-detail animate-fade-up">
                     <i class="fas fa-phone"></i>
                     <p>(443) 830-7057</p>
                 </div>
-                <div class="contact-detail">
+                <div class="contact-detail animate-fade-up">
                     <i class="fas fa-envelope"></i>
                     <p>contact@lovebites.pastry</p>
-                </div>                <div class="contact-detail whatsapp-contact">
+                </div>
+                <div class="contact-detail whatsapp-contact animate-fade-up">
                     <i class="fab fa-whatsapp" style="color: #25D366;"></i>
                     <a href="https://wa.me/+14438307057" target="_blank" rel="noopener noreferrer" class="whatsapp-link">
                         Order via WhatsApp
@@ -153,14 +163,14 @@
                 </div>
             </div>
             <div class="hours">
-                <span class="section-tag">Hours</span>
-                <h3>Opening Times</h3>
-                <div class="hours-grid">
+                <span class="section-tag animate-fade-down">Hours</span>
+                <h3 class="animate-fade-up">Opening Times</h3>
+                <div class="hours-grid animate-fade-up">
                     <div><span class="day">Mon – Fri</span> <span class="time">7:00 AM – 6:00 PM</span></div>
                     <div><span class="day">Saturday</span> <span class="time">8:00 AM – 5:00 PM</span></div>
                     <div><span class="day">Sunday</span> <span class="time">9:00 AM – 3:00 PM</span></div>
                 </div>
-                <p class="hours-note">We close early on Sundays — but we're worth the wait!</p>
+                <p class="hours-note animate-fade-up">We close early on Sundays — but we're worth the wait!</p>
             </div>
         </div>
     </section>
@@ -188,6 +198,128 @@
 
     <!-- JavaScript -->
     <script src="menu.js"></script>
+
+    <!-- ═══ ANIMATION JAVASCRIPT ═══ -->
+    <script>
+        // ─── GSAP SCROLL ANIMATIONS ───
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Animate elements on scroll
+        document.querySelectorAll('.animate-fade-up, .animate-fade-down, .animate-scale').forEach(el => {
+            gsap.fromTo(el, 
+                { 
+                    opacity: 0,
+                    y: el.classList.contains('animate-fade-down') ? -40 : 40,
+                    scale: el.classList.contains('animate-scale') ? 0.8 : 1
+                },
+                {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none none"
+                    }
+                }
+            );
+        });
+
+        // ─── PARTICLES.JS ───
+        if (document.getElementById('particles-js')) {
+            particlesJS('particles-js', {
+                particles: {
+                    number: {
+                        value: 40,
+                        density: {
+                            enable: true,
+                            value_area: 800
+                        }
+                    },
+                    color: {
+                        value: '#d4a373'
+                    },
+                    shape: {
+                        type: 'circle'
+                    },
+                    opacity: {
+                        value: 0.3,
+                        random: true,
+                        anim: {
+                            enable: true,
+                            speed: 1,
+                            opacity_min: 0.1,
+                            sync: false
+                        }
+                    },
+                    size: {
+                        value: 4,
+                        random: true,
+                        anim: {
+                            enable: true,
+                            speed: 2,
+                            size_min: 1,
+                            sync: false
+                        }
+                    },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: '#d4a373',
+                        opacity: 0.1,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 1,
+                        direction: 'none',
+                        random: true,
+                        straight: false,
+                        out_mode: 'out',
+                        bounce: false,
+                        attract: {
+                            enable: true,
+                            rotateX: 600,
+                            rotateY: 1200
+                        }
+                    }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: {
+                        onhover: {
+                            enable: true,
+                            mode: 'grab'
+                        },
+                        onclick: {
+                            enable: true,
+                            mode: 'push'
+                        },
+                        resize: true
+                    }
+                },
+                retina_detect: true
+            });
+        }
+
+        // ─── SMOOTH SCROLL FOR NAV ───
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        console.log('🎨 Love Bites - Premium Animations Loaded! ✨');
+    </script>
 
 </body>
 </html>

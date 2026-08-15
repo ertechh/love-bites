@@ -165,26 +165,33 @@ nav a:hover {
     padding: 60px 0;
 }
 
-.hero::before {
-    content: '';
+#particles-js {
     position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(ellipse at center, rgba(212, 163, 115, 0.04) 0%, transparent 70%);
-    animation: shimmer 20s ease-in-out infinite;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
 }
 
-@keyframes shimmer {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(5%, 5%); }
+.hero .container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
 }
 
 .hero-content {
-    position: relative;
-    z-index: 2;
     max-width: 700px;
+    text-align: center;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
 .hero-badge {
@@ -205,6 +212,8 @@ nav a:hover {
     color: #faf0e6;
     line-height: 1.1;
     margin-bottom: 12px;
+    text-align: center;
+    width: 100%;
 }
 
 .hero h2 .highlight-text {
@@ -220,6 +229,8 @@ nav a:hover {
     letter-spacing: 12px;
     margin: 12px 0 18px;
     opacity: 0.6;
+    text-align: center;
+    width: 100%;
 }
 
 .hero p {
@@ -228,6 +239,8 @@ nav a:hover {
     font-weight: 300;
     line-height: 1.8;
     margin-bottom: 32px;
+    text-align: center;
+    width: 100%;
 }
 
 .btn-primary {
@@ -258,6 +271,22 @@ nav a:hover {
     transform: translateX(4px);
 }
 
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(212, 163, 115, 0.04) 0%, transparent 70%);
+    animation: shimmer 20s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(5%, 5%); }
+}
+
 /* ── Menu Section ── */
 .menu-section {
     padding: 70px 0 80px;
@@ -286,6 +315,28 @@ nav a:hover {
     font-family: 'Inter', sans-serif;
     letter-spacing: 0.5px;
     text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #1a1412;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.filter-btn.active::after {
+    width: 60%;
+}
+
+.filter-btn:hover::after {
+    width: 40%;
 }
 
 .filter-btn:hover {
@@ -317,6 +368,13 @@ nav a:hover {
     flex-direction: column;
     position: relative;
     overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.menu-item.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .menu-item::before {
@@ -350,6 +408,17 @@ nav a:hover {
     overflow: hidden;
     background: #f5ede8;
     position: relative;
+}
+
+.menu-item .image-placeholder.loading {
+    background: linear-gradient(90deg, #f5ede8 25%, #e8ddd6 50%, #f5ede8 75%);
+    background-size: 200% 100%;
+    animation: shimmer-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer-loading {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
 }
 
 .menu-item .image-placeholder img {
@@ -394,6 +463,12 @@ nav a:hover {
     font-weight: 700;
     font-size: 1.3rem;
     color: #8b6b61;
+    transition: all 0.3s ease;
+}
+
+.menu-item:hover .price {
+    color: #d4a373;
+    transform: scale(1.05);
 }
 
 .menu-item .tags {
@@ -463,6 +538,11 @@ nav a:hover {
 
 .btn-order-item i {
     font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-order-item:hover i {
+    transform: scale(1.2) rotate(-10deg);
 }
 
 /* ── Specials ── */
@@ -517,6 +597,24 @@ nav a:hover {
     color: #f0d5b0;
     font-weight: 600;
     font-size: 1.3rem;
+    position: relative;
+    display: inline-block;
+}
+
+.specials .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #f0d5b0, transparent);
+    animation: glow-line 2s ease-in-out infinite;
+}
+
+@keyframes glow-line {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
 }
 
 .special-desc {
@@ -600,6 +698,14 @@ nav a:hover {
     transform: translateY(-3px) scale(1.02);
     box-shadow: 0 12px 40px rgba(37, 211, 102, 0.3);
     color: white;
+}
+
+.btn-secondary i {
+    transition: transform 0.3s ease;
+}
+
+.btn-secondary:hover i {
+    transform: translateX(4px);
 }
 
 /* ── WHATSAPP FLOATING BUTTON ── */
@@ -812,6 +918,107 @@ footer {
     color: #b8947a;
 }
 
+/* ── SCROLL ANIMATIONS ── */
+.animate-fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-fade-down {
+    opacity: 0;
+    transform: translateY(-30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-fade-down.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-scale {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ── FLOATING ANIMATION ── */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.hero-badge {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ── TYPEWRITER CURSOR ── */
+.hero h2 .highlight-text {
+    position: relative;
+}
+
+.hero h2 .highlight-text::after {
+    content: '|';
+    opacity: 1;
+    animation: blink 1s step-end infinite;
+    color: #d4a373;
+    font-weight: 300;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ── CUSTOM SCROLLBAR ── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #faf6f2;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #d4a373, #c48b5a);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #c48b5a, #b87a4a);
+}
+
+/* ── REDUCED MOTION PREFERENCE ── */
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .animate-fade-down,
+    .animate-scale,
+    .menu-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
     header .container {
@@ -893,7 +1100,6 @@ footer {
         font-size: 0.8rem;
     }
 
-    /* Responsive images */
     .menu-item .image-placeholder {
         height: 180px;
     }
@@ -939,7 +1145,6 @@ footer {
         font-size: 0.85rem;
     }
 
-    /* Responsive images */
     .menu-item .image-placeholder {
         height: 200px;
     }

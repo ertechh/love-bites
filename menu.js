@@ -62,10 +62,10 @@ function renderMenu(filter = 'all') {
         return;
     }
 
-    grid.innerHTML = filtered.map(item => `
-        <div class="menu-item">
-            <div class="image-placeholder">
-                <img src="${item.image}" alt="${item.name}" loading="lazy" />
+    grid.innerHTML = filtered.map((item, index) => `
+        <div class="menu-item" style="transition-delay: ${index * 0.1}s">
+            <div class="image-placeholder loading">
+                <img src="${item.image}" alt="${item.name}" loading="lazy" onload="this.parentElement.classList.remove('loading')" onerror="this.parentElement.classList.remove('loading')" />
             </div>
             <h3>${item.name}</h3>
             <div class="description">${item.description}</div>
@@ -86,6 +86,13 @@ function renderMenu(filter = 'all') {
             </a>
         </div>
     `).join('');
+
+    // Trigger stagger animation
+    setTimeout(() => {
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.classList.add('visible');
+        });
+    }, 100);
 }
 
 // ─── FILTER BUTTONS ──────────────────────────
